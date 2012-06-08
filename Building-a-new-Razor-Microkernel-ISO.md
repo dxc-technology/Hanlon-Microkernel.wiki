@@ -4,7 +4,36 @@ This manual process was fairly tedious and somewhat prone to error. Not only tha
 
 ## Building a Razor Microkernel ISO 'Bundle'
 
-The script that is used for this process (the `build-dependency-files.sh` script) can be found in the top-level directory of the Razor-Microkernel project itself. The script is assumed to be run from that directory, and it will first create a directory structure that looks something like the following:
+The script that is used for this process (the `build-dependency-files.sh` script) can be found in the top-level directory of the Razor-Microkernel project itself. The usage for this script is readily available by adding a -h (or --help) flag to the command line when invoking the script:
+
+    test@server:~/Razor-Microkernel$ ./build-dependency-files.sh -h
+    
+    Usage: ./build-dependency-files.sh OPTIONS
+    
+    This script builds a gzipped tarfile containing all of the files necessary to
+    build an instance of the Razor Microkernel ISO.
+    
+    OPTIONS:
+       -h, --help                 print usage for this command
+       -r, --reuse-prev-dl        reuse the downloads rather than downloading again
+       -b, --builtin-list FILE    file containing extensions to install as builtin
+       -m, --mirror-list FILE     file containing extensions to add to TCE mirror
+       -p, --build-prod-image     build a production ISO (no openssh, no passwd)
+       -d, --build-dev-image      build a development ISO (include openssh, passwd)
+    
+    Note; currently, the default is to build a development ISO (which includes the
+    openssh.tcz extension along with the openssh/openssl configuration file changes
+    and the passwd changes needed to access the Microkernel image from the command
+    line or via the console)
+    
+    test@server:~/Razor-Microkernel$
+
+A simple example of using this shell script using the default lists of extensions (more on this below) is as follows:
+
+    ./build-dependency-files.sh -r -b additional-build-files/builtin-extensions.lst \
+            -m additional-build-files/mirror-extensions.lst -p 2>&1 | tee t.t
+
+This script is assumed to be run from the top-level directory of the Razor-Microkernel project and, when invoked, it will first create a directory structure that looks something like the following:
 
     tmp-build-dir/
     └── build_dir
