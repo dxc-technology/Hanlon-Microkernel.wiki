@@ -6,8 +6,8 @@ This manual process was fairly tedious and somewhat prone to error. Not only tha
 
 The script that is used for this process (the `build-dependency-files.sh` script) can be found in the top-level directory of the Razor-Microkernel project itself. The script is assumed to be run from that directory, and it will first create a directory structure that looks something like the following:
 
-tmp-build-dir/
-└── build_dir
+    tmp-build-dir/
+    └── build_dir
 
 Here, `tmp-build-dir` is the working directory created by the script and the `tmp-build-dir/build_dir` subdirectory is the directory we will be using to create the final bundle. This 'bundle' file will contain the overlay file itself (in the `razor-microkernel-files.tar.gz` file that is placed into the `tmp-build-dir/build_dir/dependencies` directory), along with all of the files and scripts that are needed in order to turn that to turn that overlay file into a working Razor Microkernel instance. After the 'bundle build' process is complete, the directory structure will actually look a bit more complicated (currently, this is what it looks like post-build):
 
