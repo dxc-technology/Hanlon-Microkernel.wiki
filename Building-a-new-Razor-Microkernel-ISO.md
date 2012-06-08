@@ -6,11 +6,105 @@ This manual process was fairly tedious and somewhat prone to error. Not only tha
 
 The script that is used for this process (the `build-dependency-files.sh` script) can be found in the top-level directory of the Razor-Microkernel project itself. The script is assumed to be run from that directory, and it will first create a directory structure that looks something like the following:
 
-<div align="center"><img src="https://github.com/downloads/lynxbat/Razor-Microkernel/rz_mk_init_dir_str.png" alt="Initial build directory layout"></div>
+tmp-build-dir/
+└── build_dir
 
 Here, `tmp-build-dir` is the working directory created by the script and the `tmp-build-dir/build_dir` subdirectory is the directory we will be using to create the final bundle. This 'bundle' file will contain the overlay file itself (in the `razor-microkernel-files.tar.gz` file that is placed into the `tmp-build-dir/build_dir/dependencies` directory), along with all of the files and scripts that are needed in order to turn that to turn that overlay file into a working Razor Microkernel instance. After the 'bundle build' process is complete, the directory structure will actually look a bit more complicated (currently, this is what it looks like post-build):
 
-<div align="center"><img src="https://github.com/downloads/lynxbat/Razor-Microkernel/rz_mk_post_build_dir_str.png" alt="Initial build directory layout"></div>
+    tmp-build-dir/
+    ├── build_dir
+    │   ├── add_version_to_mk_fs.rb
+    │   ├── build_initial_directories.sh
+    │   ├── build_iso_yaml.rb
+    │   ├── Core-current.iso
+    │   ├── dependencies
+    │   │   ├── mcollective-setup-files.tar.gz
+    │   │   ├── mk-open-vm-tools.tar.gz
+    │   │   ├── razor-microkernel-files.tar.gz
+    │   │   └── ssh-setup-files.tar.gz
+    │   └── rebuild_iso.sh
+    ├── etc
+    │   ├── init.d
+    │   │   └── dhcp.sh
+    │   ├── inittab
+    │   ├── passwd
+    │   └── shadow
+    ├── mcollective-2.0.0.tgz
+    ├── opt
+    │   ├── bootsync.sh
+    │   ├── gems
+    │   │   ├── daemons-1.1.8.gem
+    │   │   ├── facter-1.6.9.gem
+    │   │   ├── gem.list
+    │   │   ├── json_pure-1.7.3.gem
+    │   │   └── stomp-1.2.2.gem
+    │   └── rubygems-1.8.24.tgz
+    ├── tmp
+    │   ├── builtin
+    │   │   ├── onboot.lst
+    │   │   └── optional
+    │   │       ├── bash.tcz
+    │   │       ├── dmidecode.tcz
+    │   │       ├── firmware-bnx2.tcz
+    │   │       ├── gcc_libs.tcz
+    │   │       ├── libssl-0.9.8.tcz
+    │   │       ├── lshw.tcz
+    │   │       ├── openssh.tcz
+    │   │       ├── openssl-1.0.0.tcz
+    │   │       ├── ruby.tcz
+    │   │       └── scsi-3.0.21-tinycore.tcz
+    │   ├── first_checkin.yaml
+    │   ├── mk_conf.yaml
+    │   └── tinycorelinux
+    │       ├── 4.x
+    │       │   └── x86
+    │       │       └── tcz
+    │       │           ├── fuse.tcz
+    │       │           ├── glib2-dev.tcz
+    │       │           ├── glib2.tcz
+    │       │           ├── libdnet.tcz
+    │       │           ├── libffi-dev.tcz
+    │       │           ├── libffi.tcz
+    │       │           ├── ncurses-common.tcz
+    │       │           ├── ncurses.tcz
+    │       │           ├── perl5.tcz
+    │       │           └── procps.tcz
+    │       ├── kmod-install-list.yaml
+    │       └── tce-install-list.yaml
+    ├── usr
+    │   ├── local
+    │   │   ├── bin
+    │   │   │   ├── lscpu
+    │   │   │   ├── mcollectived -> /usr/local/mcollective/bin/mcollectived
+    │   │   │   ├── rz_mk_controller.rb
+    │   │   │   ├── rz_mk_control_server.rb
+    │   │   │   ├── rz_mk_init.rb
+    │   │   │   ├── rz_mk_tce_mirror.rb
+    │   │   │   └── rz_mk_web_server.rb
+    │   │   ├── lib
+    │   │   │   └── ruby
+    │   │   │       └── 1.8
+    │   │   │           └── razor_microkernel
+    │   │   │               ├── logging.rb
+    │   │   │               ├── rz_host_utils.rb
+    │   │   │               ├── rz_mk_configuration_manager.rb
+    │   │   │               ├── rz_mk_fact_manager.rb
+    │   │   │               ├── rz_mk_gem_controller.rb
+    │   │   │               ├── rz_mk_hardware_facter.rb
+    │   │   │               ├── rz_mk_kernel_module_manager.rb
+    │   │   │               ├── rz_mk_registration_manager.rb
+    │   │   │               └── rz_network_utils.rb
+    │   │   ├── mcollective -> /usr/local/tce.installed/mcollective-2.0.0
+    │   │   ├── sbin
+    │   │   │   └── sfdisk
+    │   │   └── tce.installed
+    │   │       └── mcollective-2.0.0
+    │   ├── sbin
+    │   │   └── dmidecode -> /usr/local/sbin/dmidecode
+    │   └── share
+    │       └── udhcpc
+    │           └── dhcp_mk_config.script
+    └── util-linux.tcz
 
 Sub-directories of the `tmp-build-dir` directory (with the exception of the `build_dir` subdirectory) will correspond to sub-directories in the overlay file we are building (eg. the `tmp-build-dir/usr/local/bin` directory in the local filesystem will correspond to the `usr/local/bin` directory in our overlay). It should be noted here that this directory structure will be left in place at the completion of the overlay/bundle build process (so that the downloads it contains can be re-used if necessary to build out another bundle (with additional extensions?).
 
