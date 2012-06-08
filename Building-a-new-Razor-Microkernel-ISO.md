@@ -6,21 +6,13 @@ This manual process was fairly tedious and somewhat prone to error. Not only tha
 
 The script that is used for this process (the `build-dependency-files.sh` script) can be found in the top-level directory of the Razor-Microkernel project itself. The script is assumed to be run from that directory, and it will first create a directory structure that looks something like the following:
 
-                            tmp-build-dir
-                                  |
-                                  |
-                              build_dir
+<div align="center"><img src="https://github.com/downloads/lynxbat/Razor-Microkernel/rz_mk_init_dir_str.png" alt="Initial build directory layout"></div>
 
-After the 'build' process is complete, the directory structure will actually look a bit more complicated (currently, this is what it looks like post-build):
+Here, `tmp-build-dir` is the working directory created by the script and the `tmp-build-dir/build_dir` subdirectory is the directory we will be using to create the final bundle. This 'bundle' file will contain the overlay file itself (in the `razor-microkernel-files.tar.gz` file that is placed into the `tmp-build-dir/build_dir/dependencies` directory), along with all of the files and scripts that are needed in order to turn that to turn that overlay file into a working Razor Microkernel instance. After the 'bundle build' process is complete, the directory structure will actually look a bit more complicated (currently, this is what it looks like post-build):
 
-                            tmp-build-dir
-                                  |
-                                  |
-        ---------------------------------------------------------------------
-        |         |               |               |      |      |           |
-    build_dir    etc    mcollective-2.0.0.tgz    opt    tmp    usr    util-linux.tcz
+<div align="center"><img src="https://github.com/downloads/lynxbat/Razor-Microkernel/rz_mk_post_build_dir_str.png" alt="Initial build directory layout"></div>
 
-In this directory structure, the first directory created (the `tmp-build-dir` subdirectory) is the top-level directory that will be used to contain that files that are used to build our overlay (and the resulting bundle). Sub-directories of this directory will correspond to sub-directories in the overlay file we are building (eg. the `tmp-build-dir/usr/local/bin` directory in the local filesystem will correspond to the `usr/local/bin` directory in our overlay), and this directory will be left in place at the completion of the overlay build process (so that it can be re-used if necessary to build out another bundle (with additional extensions?). The second directory created (the `build_dir` subdirectory) is where the files that will be included in the 'bundle' we are building will be placed. This 'bundle' file will contain the overlay file we need, along with all of the files and scripts that we will need in order to turn that to turn that overlay into a working Razor Microkernel instance.
+Sub-directories of the `tmp-build-dir` directory (with the exception of the `build_dir` subdirectory) will correspond to sub-directories in the overlay file we are building (eg. the `tmp-build-dir/usr/local/bin` directory in the local filesystem will correspond to the `usr/local/bin` directory in our overlay). It should be noted here that this directory structure will be left in place at the completion of the overlay/bundle build process (so that the downloads it contains can be re-used if necessary to build out another bundle (with additional extensions?).
 
 Once these subdirectories are created, the `build-dependency-files.sh` script copies over the scripts that are needed from the `iso-build-files` subdirectory of the Razor-Microkernel project. These scripts are placed directly into the `tmp-build-dir/build_dir` subdirectory. If we are building a production ISO, the `rebuild_iso.sh` script is also modified to produce an iso file with the string 'prod' in its name (rather than the string 'dev'). The next step in the process is to copy over the modified DHCP client scripts from the Razor-Microkernel project, and copy over the Razor Microkernel Controller script (and its dependencies) into the appropriate locations in the `tmp-build-dir/usr/local/bin` and `tmp-build-dir/usr/local/lib` subdirectories. The next step in the process is to download the gems that we need in order to run the Razor Microkernel Controller. The list of gems needed is copied over from the `opt/gems/gem.list` file of the Razor-Microkernel project into the `tmp-build-dir/opt/gems` subdirectory, and that list is then used to download those gems to the local filesystem using the `gem fetch...` command (Note; this assumes that the local system has RubyGems already installed on it and that the 'gem' command is accessible by the user running this shell script).
 
