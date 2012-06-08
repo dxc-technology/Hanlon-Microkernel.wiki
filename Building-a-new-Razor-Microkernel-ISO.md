@@ -33,72 +33,37 @@ Here, `tmp-build-dir` is the working directory created by the script and the `tm
     ├── opt
     │   ├── bootsync.sh
     │   ├── gems
-    │   │   ├── daemons-1.1.8.gem
-    │   │   ├── facter-1.6.9.gem
-    │   │   ├── gem.list
-    │   │   ├── json_pure-1.7.3.gem
-    │   │   └── stomp-1.2.2.gem
+    │   │   └── ...
     │   └── rubygems-1.8.24.tgz
     ├── tmp
     │   ├── builtin
     │   │   ├── onboot.lst
     │   │   └── optional
-    │   │       ├── bash.tcz
-    │   │       ├── dmidecode.tcz
-    │   │       ├── firmware-bnx2.tcz
-    │   │       ├── gcc_libs.tcz
-    │   │       ├── libssl-0.9.8.tcz
-    │   │       ├── lshw.tcz
-    │   │       ├── openssh.tcz
-    │   │       ├── openssl-1.0.0.tcz
-    │   │       ├── ruby.tcz
-    │   │       └── scsi-3.0.21-tinycore.tcz
+    │   │       └── ...
     │   ├── first_checkin.yaml
     │   ├── mk_conf.yaml
     │   └── tinycorelinux
     │       ├── 4.x
     │       │   └── x86
     │       │       └── tcz
-    │       │           ├── fuse.tcz
-    │       │           ├── glib2-dev.tcz
-    │       │           ├── glib2.tcz
-    │       │           ├── libdnet.tcz
-    │       │           ├── libffi-dev.tcz
-    │       │           ├── libffi.tcz
-    │       │           ├── ncurses-common.tcz
-    │       │           ├── ncurses.tcz
-    │       │           ├── perl5.tcz
-    │       │           └── procps.tcz
-    │       ├── kmod-install-list.yaml
-    │       └── tce-install-list.yaml
+    │       │           └── ...
+    │       └── ...
     ├── usr
     │   ├── local
     │   │   ├── bin
     │   │   │   ├── lscpu
-    │   │   │   ├── mcollectived -> /usr/local/mcollective/bin/mcollectived
-    │   │   │   ├── rz_mk_controller.rb
-    │   │   │   ├── rz_mk_control_server.rb
-    │   │   │   ├── rz_mk_init.rb
-    │   │   │   ├── rz_mk_tce_mirror.rb
-    │   │   │   └── rz_mk_web_server.rb
+    │   │   │   └── ...
     │   │   ├── lib
     │   │   │   └── ruby
     │   │   │       └── 1.8
     │   │   │           └── razor_microkernel
-    │   │   │               ├── logging.rb
-    │   │   │               ├── rz_host_utils.rb
-    │   │   │               ├── rz_mk_configuration_manager.rb
-    │   │   │               ├── rz_mk_fact_manager.rb
-    │   │   │               ├── rz_mk_gem_controller.rb
-    │   │   │               ├── rz_mk_hardware_facter.rb
-    │   │   │               ├── rz_mk_kernel_module_manager.rb
-    │   │   │               ├── rz_mk_registration_manager.rb
-    │   │   │               └── rz_network_utils.rb
+    │   │   │               └── ...
     │   │   ├── mcollective -> /usr/local/tce.installed/mcollective-2.0.0
     │   │   ├── sbin
     │   │   │   └── sfdisk
     │   │   └── tce.installed
     │   │       └── mcollective-2.0.0
+    │   │           └── ...
     │   ├── sbin
     │   │   └── dmidecode -> /usr/local/sbin/dmidecode
     │   └── share
@@ -118,7 +83,9 @@ By following the procedure outlined, above, we were able to create an 'overlay' 
 
 ## The 'build-dependency-files.sh' script
 
-Here we provide a listing of the current version of the `build-dependency-files.sh` script for reference:
+Below we provide a listing of the current version of the `build-dependency-files.sh` script and a nearly complete 'post-bundle-build' directory structure for reference (we say nearly complete because we're only showing the 'tcz' files for the extensions, not the associated md5, list, info, and dep files, and we've cut out all of the files and subdirectories under the `/usr/local/tce.installed/mcollective-2.0.0` directory, but the rest of the structure is intact).
+
+First, the shell script listing:
 
     #!/bin/sh
     #
@@ -428,3 +395,101 @@ Here we provide a listing of the current version of the `build-dependency-files.
     cd build_dir
     tar zcvf $TOP_DIR/build-files/razor-microkernel-overlay.tar.gz *
     cd $TOP_DIR
+
+Followed by the post-build directory structure:
+
+    tmp-build-dir/
+    ├── build_dir
+    │   ├── add_version_to_mk_fs.rb
+    │   ├── build_initial_directories.sh
+    │   ├── build_iso_yaml.rb
+    │   ├── Core-current.iso
+    │   ├── dependencies
+    │   │   ├── mcollective-setup-files.tar.gz
+    │   │   ├── mk-open-vm-tools.tar.gz
+    │   │   ├── razor-microkernel-files.tar.gz
+    │   │   └── ssh-setup-files.tar.gz
+    │   └── rebuild_iso.sh
+    ├── etc
+    │   ├── init.d
+    │   │   └── dhcp.sh
+    │   ├── inittab
+    │   ├── passwd
+    │   └── shadow
+    ├── mcollective-2.0.0.tgz
+    ├── opt
+    │   ├── bootsync.sh
+    │   ├── gems
+    │   │   ├── daemons-1.1.8.gem
+    │   │   ├── facter-1.6.9.gem
+    │   │   ├── gem.list
+    │   │   ├── json_pure-1.7.3.gem
+    │   │   └── stomp-1.2.2.gem
+    │   └── rubygems-1.8.24.tgz
+    ├── tmp
+    │   ├── builtin
+    │   │   ├── onboot.lst
+    │   │   └── optional
+    │   │       ├── bash.tcz
+    │   │       ├── dmidecode.tcz
+    │   │       ├── firmware-bnx2.tcz
+    │   │       ├── gcc_libs.tcz
+    │   │       ├── libssl-0.9.8.tcz
+    │   │       ├── lshw.tcz
+    │   │       ├── openssh.tcz
+    │   │       ├── openssl-1.0.0.tcz
+    │   │       ├── ruby.tcz
+    │   │       └── scsi-3.0.21-tinycore.tcz
+    │   ├── first_checkin.yaml
+    │   ├── mk_conf.yaml
+    │   └── tinycorelinux
+    │       ├── 4.x
+    │       │   └── x86
+    │       │       └── tcz
+    │       │           ├── fuse.tcz
+    │       │           ├── glib2-dev.tcz
+    │       │           ├── glib2.tcz
+    │       │           ├── libdnet.tcz
+    │       │           ├── libffi-dev.tcz
+    │       │           ├── libffi.tcz
+    │       │           ├── ncurses-common.tcz
+    │       │           ├── ncurses.tcz
+    │       │           ├── perl5.tcz
+    │       │           └── procps.tcz
+    │       ├── kmod-install-list.yaml
+    │       └── tce-install-list.yaml
+    ├── usr
+    │   ├── local
+    │   │   ├── bin
+    │   │   │   ├── lscpu
+    │   │   │   ├── mcollectived -> /usr/local/mcollective/bin/mcollectived
+    │   │   │   ├── rz_mk_controller.rb
+    │   │   │   ├── rz_mk_control_server.rb
+    │   │   │   ├── rz_mk_init.rb
+    │   │   │   ├── rz_mk_tce_mirror.rb
+    │   │   │   └── rz_mk_web_server.rb
+    │   │   ├── lib
+    │   │   │   └── ruby
+    │   │   │       └── 1.8
+    │   │   │           └── razor_microkernel
+    │   │   │               ├── logging.rb
+    │   │   │               ├── rz_host_utils.rb
+    │   │   │               ├── rz_mk_configuration_manager.rb
+    │   │   │               ├── rz_mk_fact_manager.rb
+    │   │   │               ├── rz_mk_gem_controller.rb
+    │   │   │               ├── rz_mk_hardware_facter.rb
+    │   │   │               ├── rz_mk_kernel_module_manager.rb
+    │   │   │               ├── rz_mk_registration_manager.rb
+    │   │   │               └── rz_network_utils.rb
+    │   │   ├── mcollective -> /usr/local/tce.installed/mcollective-2.0.0
+    │   │   ├── sbin
+    │   │   │   └── sfdisk
+    │   │   └── tce.installed
+    │   │       └── mcollective-2.0.0
+    │   │           └── ...
+    │   ├── sbin
+    │   │   └── dmidecode -> /usr/local/sbin/dmidecode
+    │   └── share
+    │       └── udhcpc
+    │           └── dhcp_mk_config.script
+    └── util-linux.tcz
