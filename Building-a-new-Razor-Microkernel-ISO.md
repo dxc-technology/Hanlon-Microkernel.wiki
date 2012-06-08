@@ -19,7 +19,6 @@ The script that is used for this process (the `build-dependency-files.sh` script
        -b, --builtin-list FILE    file containing extensions to install as builtin
        -m, --mirror-list FILE     file containing extensions to add to TCE mirror
        -p, --build-prod-image     build a production ISO (no openssh, no passwd)
-       -d, --build-dev-image      build a development ISO (include openssh, passwd)
     
     Note; currently, the default is to build a development ISO (which includes the
     openssh.tcz extension along with the openssh/openssl configuration file changes
@@ -28,7 +27,7 @@ The script that is used for this process (the `build-dependency-files.sh` script
     
     test@server:~/Razor-Microkernel$
 
-A simple example of using this shell script using the default lists of extensions (more on this below) is as follows:
+When invoking this script, the -b and -m flags (or their more verbose equivalents) must be provided, and the files they point to must be readable. These files should contain a list of builtin extensions and local TCE mirror extensions that should be downloaded and included in the overlay file we are creating. The builtin extensions are those that should be installed as part of the boot process for the Microkernel (making them available when tasks like network initialization take place, for example), while the TCE mirror extensions are simply placed into a local TCE mirror in the Microkernel's filesystem (where they can be picked up as part of the Microkernel Controller initialization process, post-boot).. Examples for these two files are included in the `additional-build-files` subdirectory in the Razor Microkernel project (the files are called `builtin-extensions.lst` and `mirror-extensions.lst`, respectively). The other arguments to the script are optional, and default values are used if they are not specified (by default, the previous downloads are not re-used and the system builds a development Microkernel, not a production one). A simple example of using this shell script using the default lists of extensions (more on this below) is as follows:
 
     ./build-dependency-files.sh -r -b additional-build-files/builtin-extensions.lst \
             -m additional-build-files/mirror-extensions.lst -p 2>&1 | tee t.t
@@ -145,7 +144,6 @@ First, the shell script listing:
        -b, --builtin-list FILE    file containing extensions to install as builtin
        -m, --mirror-list FILE     file containing extensions to add to TCE mirror
        -p, --build-prod-image     build a production ISO (no openssh, no passwd)
-       -d, --build-dev-image      build a development ISO (include openssh, passwd)
     
     Note; currently, the default is to build a development ISO (which includes the
     openssh.tcz extension along with the openssh/openssl configuration file changes
@@ -159,10 +157,10 @@ First, the shell script listing:
     BUILTIN_LIST=
     MIRROR_LIST=
     RE_USE_PREV_DL='no'
-    BUILD_DEV_ISO='yes'
+    BUILD_PROD_ISO='no'
     
     # options may be followed by one colon to indicate they have a required argument
-    if ! options=$(getopt -o hrb:m:pd -l help,reuse-prev-dl,builtin-list:,mirror-list:,build-prod-image,build-dev-image -- "$@")
+    if ! options=$(getopt -o hrb:m:p -l help,reuse-prev-dl,builtin-list:,mirror-list:,build-prod-image -- "$@")
     then
         usage
         # something went wrong, getopt will put out an error message for us
@@ -176,8 +174,7 @@ First, the shell script listing:
       -r|--reuse-prev-dl) RE_USE_PREV_DL='yes';;
       -b|--builtin-list) BUILTIN_LIST=`echo $2 | tr -d "'"`; shift;;
       -m|--mirror-list) MIRROR_LIST=`echo $2 | tr -d "'"`; shift;;
-      -p|--build-prod-image) BUILD_DEV_ISO='no';;
-      -d|--build-dev-image) BUILD_DEV_ISO='yes';;
+      -p|--build-prod-image) BUILD_PROD_ISO='yes';;
       -h|--help) usage; exit 0;;
       (--) shift; break;;
       (-*) echo "$0: error - unrecognized option $1" 1>&2; usage; exit 1;;
@@ -227,7 +224,7 @@ First, the shell script listing:
     # the files/tools needed to build the Microkernel ISO)
     
     cp -p iso-build-files/* tmp-build-dir/build_dir
-    if [ $BUILD_DEV_ISO = 'no' ]
+    if [ $BUILD_PROD_ISO = 'yes' ]
     then
       sed -i 's/ISO_NAME=rz_mk_dev-image/ISO_NAME=rz_mk_prod-image/' tmp-build-dir/build_dir/rebuild_iso.sh
     fi
@@ -307,7 +304,7 @@ First, the shell script listing:
     mkdir -p tmp-build-dir/tmp/builtin/optional
     rm tmp-build-dir/tmp/builtin/onboot.lst 2> /dev/null
     for file in `cat $BUILTIN_LIST`; do
-      if [ $BUILD_DEV_ISO = 'yes' ] || [ ! $file = 'openssh.tcz' ]; then
+      if [ $BUILD_PROD_ISO = 'no' ] || [ ! $file = 'openssh.tcz' ]; then
         if [ $RE_USE_PREV_DL = 'no' ] || [ ! -f tmp-build-dir/tmp/builtin/optional/$file ]
         then
           wget -P tmp-build-dir/tmp/builtin/optional $TCL_MIRROR_URI/$file
@@ -315,7 +312,7 @@ First, the shell script listing:
           wget -P tmp-build-dir/tmp/builtin/optional -q $TCL_MIRROR_URI/$file.dep
         fi
         echo $file >> tmp-build-dir/tmp/builtin/onboot.lst
-      elif [ $BUILD_DEV_ISO = 'no' ] && [ -f tmp-build-dir/tmp/builtin/optional/$file ]
+      elif [ $BUILD_PROD_ISO = 'yes' ] && [ -f tmp-build-dir/tmp/builtin/optional/$file ]
       then
         rm tmp-build-dir/tmp/builtin/optional/$file
         rm tmp-build-dir/tmp/builtin/optional/$file.md5.txt 2> /dev/null
@@ -395,7 +392,7 @@ First, the shell script listing:
     # (and remove the SSH setup files from the files we just copied over to the
     # dependencies directory)
     cp -p etc/passwd tmp-build-dir/etc
-    if [ $BUILD_DEV_ISO = 'yes' ]; then
+    if [ $BUILD_PROD_ISO = 'no' ]; then
       cp -p etc/shadow tmp-build-dir/etc
     else
       cp -p etc/shadow-nologin tmp-build-dir/etc/shadow
@@ -418,15 +415,20 @@ First, the shell script listing:
     # a dependencies subdirectory of the build_dir
     
     cd tmp-build-dir
-    tar zcvf build_dir/dependencies/razor-microkernel-files.tar.gz usr etc opt tmp
+    tar zcvf build_dir/dependencies/razor-microkernel-overlay.tar.gz usr etc opt tmp
     
     # and create a gzipped tarfile containing the dependencies folder and the set
     # of scripts that are used to build the ISO (so that all the user has to do is
     # copy over this one file to a directory somewhere and unpack it and they will
     # be ready to build the ISO
     
+    bundle_out_file_name='razor-microkernel-bundle-dev.tar.gz'
+    if [ $BUILD_PROD_ISO = 'yes' ]; then
+      bundle_out_file_name='razor-microkernel-bundle-prod.tar.gz'
+    fi
+    
     cd build_dir
-    tar zcvf $TOP_DIR/build-files/razor-microkernel-overlay.tar.gz *
+    tar zcvf $TOP_DIR/build-files/$bundle_out_file_name *
     cd $TOP_DIR
 
 Followed by the post-build directory structure:
