@@ -45,7 +45,7 @@ Finally, there are several other key services that are started up as part of the
 When the system is fully initialized, the components that are running (and the connections between them) look something like this:
 
 <div align="center" style="float:left;margin:0 10px 10px 0">
-  <img src="images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
+  <img src="/lynxbat/Razor-Microkernel/wiki/images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
 </div>
  
 The Razor Microkernel itself includes the four components on the left-hand side of this diagram (the OpenSSH Daemon may also be running but, since it is optional, it is not shown here). There are several interactions that are shown on this diagram that are worth describing in a bit more detail (since those interactions will help new users understand the underlying structure of the Microkernel and how the services that are running in the Microkernel work together to accomplish the task at hand):
