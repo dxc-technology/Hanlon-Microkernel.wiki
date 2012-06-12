@@ -41,7 +41,12 @@ Finally, there are several other key services that are started up as part of the
 1. The **Microkernel Web Server**  a WEBrick instance that can be used to interact with the Microkernel Controller via HTTP; currently this server is only used by the Microkernel Controller itself to save any configuration changes it might receive from the Razor Server (this action actually triggers a restart of the Microkernel Controller by this web server instance), but this is the most-likely point of interaction between the MCollective and the Microkernel Controller in the future.
 1. The **MCollective Daemon**  as was mentioned previously, this process is not currently used, but it is available for future use
 1. The **OpenSSH Daemon**  only installed and running if we are in a development Microkernel; in a production Microkernel this daemon process is not started (in fact, the package containing this daemon process isnt even installed, as was noted above).
+
 When the system is fully initialized, the components that are running (and the connections between them) look something like this:
+
+<div align="center" style="float:left;margin:0 10px 10px 0">
+  <img src="images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
+</div>
  
 The Razor Microkernel itself includes the four components on the left-hand side of this diagram (the OpenSSH Daemon may also be running but, since it is optional, it is not shown here). There are several interactions that are shown on this diagram that are worth describing in a bit more detail (since those interactions will help new users understand the underlying structure of the Microkernel and how the services that are running in the Microkernel work together to accomplish the task at hand):
 
