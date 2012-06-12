@@ -74,7 +74,13 @@ The Razor Microkernel itself includes the four components on the left-hand side 
 
 ## References
 
-For more detailed information about the Razor Microkernel (what it is, how it works, and how to build your own Microkernel ISOs), we have constructed several other pages on this Wiki:
+For more detailed information about the Razor Microkernel (what it is, how it works, and how to build your own Microkernel ISOs), users should check the pages on this project Wiki that discuss these topics in more detail:
 
 * [An-Overview-of-the-Razor-Microkernel](/lynxbat/Razor-Microkernel/wiki/An-Overview-of-the-Razor-Microkernel) - Provides users with an overview of the Razor Microkernel, the Razor Microkernel boot process, and how the Razor Server uses the Razor Microkernel to perform dynamic discovery and registration of nodes in the network.
 * [Building-a-new-Razor-Microkernel-ISO](/lynxbat/Razor-Microkernel/wiki/Building-a-new-Razor-Microkernel-ISO) - Describes the process of building a new Microkernel ISO using the tools provided by the Razor-Microkernel project.
+
+For more detailed information about Tiny Core Linux (the basis for our Razor Microkernel), users are referred to the following pages:
+
+* The [Tiny Core Linux Wiki](http://wiki.tinycorelinux.net) - This Wiki contains a lot of detailed information about Tiny Core Linux including the details of how to install and use TCL, remaster TCL, the details about the internals of TCL (including the boot process)
+* The main [Tiny Core Linux Project Page](http://distro.ibiblio.org/tinycorelinux/welcome.html) - This page contains links to TCL News, FAQs, Downloads, and Forms
+* The [Tiny Core Base "Final Releases" Page](http://forum.tinycorelinux.net/index.php/board,31.0.html) - This page in the Tiny Core Linux Forum contains news about the current list of "final releases" (including links to Changelog-style information and discussions about each release)   
