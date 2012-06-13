@@ -79,8 +79,8 @@ The Razor Microkernel itself includes the four components on the left-hand side 
 
 For more detailed information about the Razor Microkernel (what it is, how it works, and how to build your own Microkernel ISOs), users should check the pages on this project Wiki that discuss these topics in more detail:
 
-* [An-Overview-of-the-Razor-Microkernel](/lynxbat/Razor-Microkernel/wiki/An-Overview-of-the-Razor-Microkernel) - Provides users with an overview of the Razor Microkernel, the Razor Microkernel boot process, and how the Razor Server uses the Razor Microkernel to perform dynamic discovery and registration of nodes in the network.
-* [Building-a-Microkernel-ISO](/lynxbat/Razor-Microkernel/wiki/Building-a-Microkernel-ISO) - Describes the process of building a new instance of the Razor Microkernel ISO (using the tools provided by the Razor-Microkernel project).
+* [An Overview of the Razor Microkernel](/lynxbat/Razor-Microkernel/wiki/An-Overview-of-the-Razor-Microkernel) - Provides users with an overview of the Razor Microkernel, the Razor Microkernel boot process, and how the Razor Server uses the Razor Microkernel to perform dynamic discovery and registration of nodes in the network.
+* [Building a Microkernel ISO](/lynxbat/Razor-Microkernel/wiki/Building-a-Microkernel-ISO) - Describes the process of building a new instance of the Razor Microkernel ISO (using the tools provided by the Razor-Microkernel project).
 
 For more detailed information about Tiny Core Linux (the basis for our Razor Microkernel), users are referred to the following pages:
 
