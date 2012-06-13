@@ -50,9 +50,9 @@ The second component sent back to the Microkernel Controller in the server's che
 
 As was mentioned previously, once the node has checked in the Razor Server may send back a command triggering the Node Registration process. This process can be triggered by any of the following situations:
 
-1. If the Razor server has not ever seen that node before, or if the Razor server has not seen that node in a while (the timing for this is configurable), then it will send back a *register* command in the server's checkin response.
-1. When the Microkernel Controller first starts after the Microkernel finishes booting it will include a special *first_checkin* flag in its checkin request. If that flag is included in the checkin request received from the Microkernel, then the Razor server will send back a “register” command in the checkin response (forcing the Microkernel Controller to register with the Razor server, see above). This is an important variant of the first use case (above), so it has been shown separately here.
-1. Whenever the Microkernel Controller detects that the *facts* that it gathers about the underlying node that it has been deployed to are different than they were during its last successful checkin with the Razor server, the Microkernel Controller will register with the Razor Server (without being prompted to do so).
+* If the Razor server has not ever seen that node before, or if the Razor server has not seen that node in a while (the timing for this is configurable), then it will send back a *register* command in the server's checkin response.
+* When the Microkernel Controller first starts after the Microkernel finishes booting it will include a special *first_checkin* flag in its checkin request. If that flag is included in the checkin request received from the Microkernel, then the Razor server will send back a “register” command in the checkin response (forcing the Microkernel Controller to register with the Razor server, see above). This is an important variant of the first use case (above), so it has been shown separately here.
+* Whenever the Microkernel Controller detects that the *facts* that it gathers about the underlying node that it has been deployed to are different than they were during its last successful checkin with the Razor server, the Microkernel Controller will register with the Razor Server (without being prompted to do so).
 
 The following sequence diagram can be used to visualize the sequence of actions outlined above (showing both the node checkin and node registration events):
 
