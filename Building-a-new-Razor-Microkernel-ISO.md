@@ -2,7 +2,7 @@ The Microkernel used by Razor is actually a variant of the Tiny Core Linux (TCL)
 
 This manual process was fairly tedious and somewhat error prone. Not only that, but the process was difficult (if not impossible) to automate. As such, we decided to take a different approach to building the Razor Microkernel ISO. This new approach uses a bash script (which is part of the Razor-Microcore project itself) to create a single gzipped tarfile (which we'll refer to as the 'bundle file' in this document) that contains an 'overlay file' (another gzipped tarfile), as well as the scripts and dependencies are needed to merge that overlay file with the 'standard' TCL Core ISO (which is also included in the bundle file) in order to build a new version of the Razor Microkernel ISO. The components for the overlay file (and the dependencies that it needs) are all either copied over from the Razor-Microkernel project or downloaded from online sources to local directories (if they are not part of the Razor-Microkernel project) before being included in the bundle file. Below, we will outline the procedure that followed by this script, and in a follow-on page we will describe how the gzipped tarfile (the 'bundle') that is built by this new bash script can be used to easily build your own Razor Microkernel ISO.
 
-## Building a Razor Microkernel ISO 'Bundle'
+## Building the Razor Microkernel ISO 'Bundle'
 
 The script that is used for this process (the 'build-dependency-files.sh' script) can be found in the top-level directory of the Razor-Microkernel project itself. The usage for this script is readily available by adding a '-h' (or '--help') flag to the command line when invoking the script:
 
@@ -39,7 +39,7 @@ The 'build-dependency-files.sh' script must be run from the top-level directory 
 
 Here, 'tmp-build-dir' is the working directory created by the script and the 'tmp-build-dir/build_dir' subdirectory is the directory we will be using to create the final bundle. This 'bundle' file will contain the overlay file itself (in the 'razor-microkernel-files.tar.gz' file that is placed into the 'tmp-build-dir/build_dir/dependencies' directory), along with all of the files and scripts that are needed in order to turn that to turn that overlay file into a working Razor Microkernel instance.
 
-### Copying over Razor-Microkernel Project Files
+### Copying the Razor-Microkernel Project Files
 
 It should be noted that the sub-directories of the 'tmp-build-dir' directory (with the exception of the 'build_dir' subdirectory) will eventually be mapped into the root-level directories in the overlay file that we are building here (eg. the 'tmp-build-dir/usr/local/bin' directory in the local filesystem will correspond to the 'usr/local/bin' directory in our overlay). We should also note that the final directory structure that results from this build process will be left in place at the completion of the bundle build process (so that the downloads that the directory structure contains can be re-used, if necessary, to build another bundle (with additional extensions?).
 
@@ -152,7 +152,7 @@ The script that builds the Microkernel ISO also has a number of dependencies on 
 
 ## Summary
 
-By following the procedure outlined, above, we were able to create an 'overlay' that can be used to add a number of extensions to the default TCL Core distribution. In the next part of this process, [Building the Microkernel, Part 2 (Remastering the Core)](Building-the-Microkernel,-Part-2-%28Remastering-the-Core%29), we will use this overlay (along with code from the Razor Microkernel project) to build an instance of the Microkernel ISO from the standard TCL Core distribution.
+By following the procedure outlined, above, we were able to create 'bundle file' containing an 'overlay file' that can be used to add a number of extensions to the default TCL Core distribution. We were then able to use that 'bundle file' (the 'overlay file', additional dependencies, and scripts that it contains) to build a new Microkernel ISO from the standard TCL Core distribution ISO.
 
 ## The 'build-dependency-files.sh' script
 
