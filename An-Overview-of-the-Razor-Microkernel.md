@@ -2,7 +2,7 @@ The Razor Microkernel itself is a small, in-memory Linux kernel that is used to 
 
 So how exactly does the Razor Microkernel work?  What does it do and how does it interact with the Razor Server in order to accomplish those tasks? The following diagram shows how the Razor Microkernel and Razor Server relate to each other (and the interactions between them):
 
-<div align="center" style="float:left;margin:0 15px 15px 0">
+<div align="center" style="float:left;margin:0 20px 20px 0">
   <img src="images/Razor-Puppet-Block-Diagram.png" alt="Microkernel Block Diagram" width="70%"/>
 </div>
 
@@ -30,7 +30,7 @@ Once the Microkernel has been booted and these extensions have been installed, t
 
 When the system is fully initialized, the components that are running (and the connections between them) look something like this:
 
-<div align="center" style="float:left;margin:0 15px 15px 0">
+<div align="center" style="float:left;margin:0 20px 20px 0">
   <img src="/lynxbat/Razor-Microkernel/wiki/images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
 </div>
  
@@ -56,7 +56,7 @@ As was mentioned previously, once the node has checked in the Razor Server may s
 
 The following sequence diagram can be used to visualize the sequence of actions outlined above (showing both the node checkin and node registration events):
 
-<div align="center" style="float:left;margin:0 15x 15px 0">
+<div align="center" style="float:left;margin:0 20x 20px 0">
   <img src="images/Razor-Node-Registration-Sequence-Diagram.png" alt="Registration Sequence Diagram" width="90%"/>
 </div>
 
@@ -72,7 +72,7 @@ The meta-data that is reported by the Razor Microkernel to the Razor Server duri
 
 The following diagram shows the Razor Microkernel components that are involved in gathering these *facts* and reporting them to the Razor Server:
 
-<div align="center" style="float:left;margin:0 15px 15px 0">
+<div align="center" style="float:left;margin:0 20px 20px 0">
   <img src="images/Razor-Microkernel-Registration-Components.png" alt="Registration Sequence Diagram" width="70%"/>
 </div>
 
