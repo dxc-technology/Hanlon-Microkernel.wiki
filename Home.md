@@ -63,7 +63,7 @@ During the Microkernel initialization process, there are several key services th
 
 When the system is fully initialized, the components that are running (and the connections between them) look something like this:
 
-<div align="center" style="float:left;margin:0 10px 10px 0">
+<div align="center" style="float:left;margin:0 20px 20px 0">
   <img src="/lynxbat/Razor-Microkernel/wiki/images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
 </div>
  
