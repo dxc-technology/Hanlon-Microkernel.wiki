@@ -11,7 +11,7 @@ There are a number of small, in-memory Linux kernels out there ([Damn Small Linu
 * The distribution should support the development of custom extensions that can be used to extend our base Microkernel (in order to support additional hardware moving forward, for example)
 * The distrubution should be distributed under a "commercial friendly" open-source license in order to support development of commercial versions of these custom extensions moving forward
 
-Once we applied all of these constraints, the [Tiny Core Linux](http://distro.ibiblio.org/tinycorelinux/welcome.html) distribution really stood out above the rest. Tiny Core Linux (or TCL) easily met all of the constraints that we had applied (and even met a few constraints that we hadn't thought of initially):
+Once we applied all of these constraints, the [Tiny Core Linux](http://distro.ibiblio.org/tinycorelinux/welcome.html) distribution really stood out above the rest. Tiny Core Linux (or TCL) easily met all of the constraints that we had applied (and even met a few that we hadn't considered important, initially):
 
 1. TCL is very small (the "Core" distribution is an ISO that is only 8MB in size) and is designed to run completely in memory  (the default configuration assumes no local storage exists and only takes up about 20MB of system memory when fully booted)
 1. TCL is built using a (very) recent kernel; as of the time of this writing (the latest release of TCL, v4.5.4, uses a v3.0.21 Linux kernel and, at the time that this was written, that release was posted less than a week ago), so we knew that it would provide support for most of the hardware that we were likely to see.
