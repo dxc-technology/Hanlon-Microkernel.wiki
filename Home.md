@@ -8,8 +8,8 @@ There are a number of small, in-memory Linux kernels out there ([Damn Small Linu
 * Only distributions that were being actively developed were considered
 * The distribution should be based on a relatively recent Linux kernel (v3.0.0 or later) so that we could be fairly confident that it would support the newer hardware we knew that we knew we would find in many modern datacenters
 * Since we knew we would be using [Facter](http://www.puppetlabs.com/puppet/related-projects/facter/) as part of the node discovery process, the distribution needed to include a pre-built version of Ruby
-* In order to support the development of custom extensions for our base Microkernel down the line the distribution needed to have an easy mechanism for building "custom extensions"
-* In order to support commercial versions of these extensions, the distrubution needed to be licensed under a "commercial friendly" open-source license.
+* The distribution should support the development of custom extensions that can be used to extend our base Microkernel (in order to support additional hardware moving forward, for example)
+* The distrubution should be distributed under a "commercial friendly" open-source license in order to support development of commercial versions of these custom extensions moving forward
 
 Once we applied all of these constraints, the [Tiny Core Linux](http://distro.ibiblio.org/tinycorelinux/welcome.html) distribution really stood out above the rest. Tiny Core Linux (or TCL) easily met all of the constraints that we had applied (and even met a few constraints that we hadn't thought of initially):
 
