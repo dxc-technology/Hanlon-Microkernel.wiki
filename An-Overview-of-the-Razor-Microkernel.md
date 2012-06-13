@@ -59,3 +59,23 @@ The following sequence diagram can be used to visualize the sequence of actions 
 <div align="center" style="float:left;margin:0 10px 10px 0">
   <img src="images/Razor-Node-Registration-Sequence-Diagram.png" alt="Registration Sequence Diagram" width="90%"/>
 </div>
+
+So, at a high-level we have described how the Razor Microkernel interacts with the Razor Server to checkin and register nodes with the server. How exactly is the data that is reported in the registration process gathered (and how is that data reported)?
+
+## Node Registration Details
+
+The meta-data that is reported by the Razor Microkernel to the Razor Server during the node registration process is gathered using several tools that are built into the Razor Microkernel:
+
+* [Facter](http://puppetlabs.com/puppet/related-projects/facter/) (a cross-platform library available from Puppet Labs that they designed to gather information about nodes being managed by their DevOps framework, Puppet) is used to gather most of the *facts* that are included in the node registration request. This has the advantage gathering a lot of data about the nodes without much effort on our part.
+* The standard UNIX 'lshw' command is used to gather additional information about the underlying hardware (processor, bus, firmware, memory, disks, and network). This additional information is used to supplement the information that we can gather using Facter, and provides us with a lot of detail that is not available in the Facter view of the nodes.
+* the standard 'lscpu' command is used to gather additional information about the CPU itself that are not available from either Facter or through the 'lshw' command (virtualization support, cache sizes, byte order, etc.) and, as was the case with the 'lshw' output, this additional information is used to supplement the *facts* that can be gathered from other sources
+
+The following diagram shows the Razor Microkernel components that are involved in gathering these *facts* and reporting them to the Razor Server:
+
+<div align="center" style="float:left;margin:0 10px 10px 0">
+  <img src="images/Razor-Microkernel-Registration-Components.png" alt="Registration Sequence Diagram" width="70%"/>
+</div>
+
+The *RzMkRegistrationManager* uses the *RzMkFactManager* to gather data from *Facter*, then supplements that data with the meta-data gathered from the *RzMkHardwareFacter* (which uses 'lshw' and 'lscpu' commands to gather detailed, 'hardware-specific' facts about the underlying platform).
+
+The meta-data gathered from these sources are then passed through a filter, the 'mk_fact_excl_pattern' property from the Microkernel configuration, to filter out facts (by name) that match the pattern contained in that property. This lets us restrict the facts that are reported to the Razor Server by the Microkernel to only those facts that the Razor Server is interested in (all of the 'array-style' facts are suppressed in the current default configuration that is provided by the Razor Server, for example) and also lets us minimize the number of registration requests received by the Razor Server by eliminating fields that we aren't interested in but that change constantly in the Microkernel instances (the free memory in the Microkernel, for example). Once the fields in the 'facts map' have been winnowed down to just those facts that are 'of interest', that 'facts map' is converted to a JSON-style string and passed through to the Razor Server as part of a single Node Registration request.
