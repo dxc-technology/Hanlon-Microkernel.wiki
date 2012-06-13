@@ -39,16 +39,22 @@ The 'build-dependency-files.sh' script must be run from the top-level directory 
 
 Here, 'tmp-build-dir' is the working directory created by the script and the 'tmp-build-dir/build_dir' subdirectory is the directory we will be using to create the final bundle. This 'bundle' file will contain the overlay file itself (in the 'razor-microkernel-files.tar.gz' file that is placed into the 'tmp-build-dir/build_dir/dependencies' directory), along with all of the files and scripts that are needed in order to turn that to turn that overlay file into a working Razor Microkernel instance.
 
+### Copying over Razor-Microkernel Project Files
+
 It should be noted that the sub-directories of the 'tmp-build-dir' directory (with the exception of the 'build_dir' subdirectory) will eventually be mapped into the root-level directories in the overlay file that we are building here (eg. the 'tmp-build-dir/usr/local/bin' directory in the local filesystem will correspond to the 'usr/local/bin' directory in our overlay). We should also note that the final directory structure that results from this build process will be left in place at the completion of the bundle build process (so that the downloads that the directory structure contains can be re-used, if necessary, to build another bundle (with additional extensions?).
 
 After creating the initial 'build_dir' subdirectory (and the 'build_dir/dependencies' subdirectory), the 'build-dependency-files.sh' script copies over the scripts that will be needed to build the Razor Microkernel ISO directly from the 'iso-build-files' subdirectory of the Razor-Microkernel project. These scripts are placed directly into the 'tmp-build-dir/build_dir' subdirectory. If we are building a production ISO, the copy of the 'rebuild_iso.sh' script that is made via this process will also be modified (on the fly using 'sed') so that it outputs an ISO file with the string 'prod' in its name (rather than the string 'dev') when it is invoked. The next step in the process is to copy over the modified DHCP client scripts from the Razor-Microkernel project to the corresponding locations in the 'tmp-build-dir'. After that, the script copies over the Razor Microkernel Controller script (and its dependencies) into the appropriate locations in the 'tmp-build-dir/usr/local/bin' and 'tmp-build-dir/usr/local/lib/razor_microcontroller' subdirectories. Finally, the script copies over the list of gems from the 'opt/gems/gem.list' file of the Razor-Microkernel project into the 'tmp-build-dir/opt/gems' subdirectory. With that step, the process of copying files from the Razor Microkernel project into the directories that we will be creating our overlay from is complete and we are ready to start downloading some dependencies.
 
+### Downloading Additional Dependencies
+
 The download process starts by using the list of gems that was copied over from the Razor-Microkernel project (above) to determine what gems should be downloaded (so that they will be included in the overlay file). The gems in that list are downloaded to the 'tmp-build-dir/opt/gems' directory using the 'gem fetch...' command (Note; this assumes that the local system has RubyGems already installed on it and that the 'gem' command is accessible by the user running this shell script). With the gems in place, the script then downloads two sets of extensions from the [TCL Extension Repository](http://distro.ibiblio.org/tinycorelinux/4.x/x86/tcz) (or TCE repository). The first set of extensions downloaded are used to construct a local TCE mirror, and the second set are placed into a subdirectory from which they will automatically be installed during the boot process. The actual extensions that are installed are read from flat files containing the list of extensions to include in the local mirror and a list of extensions to set up as 'built-in extensions' (which appear in the 'additional-build-files/mirror-extensions.lst' and 'additional-build-files/builtin-extensions.lst' files in the Razor-Microkernel project, respectively). Files from the first list will be placed into a mirror subdirectory under the 'tmp-build-dir/tmp/tinycorelinux' subdirectory, while those from the second will be placed into the 'tmp-build-dir/tmp/builtin' subdirectory. In the second case, the list of extensions that is loaded is also used to construct a 'tmp-build-dir/tmp/builtin/onboot.lst' file that will be used by the Microkernel to determine which of the 'built-in' extensions should be loaded on boot.
 
-After the 'bundle build' process is complete, the directory structure will actually look a bit more complicated (currently, this is what it looks like post-build):
+### Building the Bundle
+
+After the 'bundle initialization' process is complete, the directory structure will actually look a bit more complicated (currently, this is what it looks like after initializing the temporary build directory but before building the bundle):
 
     build-files
-    └── razor-microkernel-overlay.tar.gz
+    └── razor-microkernel-bundle-dev.tar.gz
     tmp-build-dir
     ├── build_dir
     │   ├── add_version_to_mk_fs.rb
@@ -58,7 +64,7 @@ After the 'bundle build' process is complete, the directory structure will actua
     │   ├── dependencies
     │   │   ├── mcollective-setup-files.tar.gz
     │   │   ├── mk-open-vm-tools.tar.gz
-    │   │   ├── razor-microkernel-files.tar.gz
+    │   │   ├── razor-microkernel-overlay.tar.gz
     │   │   └── ssh-setup-files.tar.gz
     │   └── rebuild_iso.sh
     ├── etc
@@ -108,6 +114,41 @@ After the 'bundle build' process is complete, the directory structure will actua
     │       └── udhcpc
     │           └── dhcp_mk_config.script
     └── util-linux.tcz
+
+With this directory structure in place, building the actual bundle is a very simple process (consisting of one command in the 'build-dependency-files.sh' script). When this process is complete, a single bundle file will be added to the 'build-files' subdirectory of the Razor-Microkernel project (named 'razor-microkernel-bundle-dev.tar.gz' for a development bundle and 'razor-microkernel-bundle-prod.tar.gz' for a production bundle). That bundle file will contain all of the scripts and files that are needed to build a new Microkernel ISO from the current Razor-Microkernel project (and the latest versions of its dependencies).  This is what that current contents of a development bundle look like:
+
+    -rw-rw-r-- root/root 8290304 2012-06-04 22:24 Core-current.iso
+    -rwxrwxr-x root/root    1385 2012-05-02 13:55 add_version_to_mk_fs.rb
+    -rwxr-xr-x root/root    1263 2012-06-08 13:37 build_initial_directories.sh
+    -rwxrwxr-x root/root    2501 2012-05-02 13:25 build_iso_yaml.rb
+    drwxrwxr-x root/root       0 2012-06-08 14:21 dependencies/
+    -rw-rw-r-- root/root 30176275 2012-06-08 14:21 dependencies/razor-microkernel-overlay.tar.gz
+    -rw-rw-r-- root/root   813074 2012-06-08 14:19 dependencies/mk-open-vm-tools.tar.gz
+    -rw-r--r-- root/root     5723 2012-06-07 19:45 dependencies/ssh-setup-files.tar.gz
+    -rw-r--r-- root/root      374 2012-06-06 15:30 dependencies/mcollective-setup-files.tar.gz
+    -rwxr-xr-x root/root     1414 2012-05-02 13:46 rebuild_iso.sh
+
+To use this bundle file, simply copy it over to another directory on this (or another) machine and unpack it
+
+    # tar zxvf razor-microkernel-bundle-dev.tar.gz
+
+From that same directory, the sequence of commands to build a new ISO is actually quite simple, first, build the directory structure needed to for the script that constructs the new ISO:
+
+    # ./build_initial_directories.sh
+
+and then invoke the script that actually builds the ISO
+
+    # ./rebuild_iso.sh 0.9.0.1
+
+Note; the single argument to this second script will create an Razor Microkernel ISO with a version number of 0.9.0.1.  You can replace this argument with any version number you would like to use (although we tend to use 4 digit version numbers like the one shown above in our own work).
+
+Once the second shell script command finishes, you should have a new Razor Microkernel ISO build in the current working directory; an ISO that is suitable for use with Razor and that contains all of the dependencies and extensions included in the bundle build process (above). If, for some reason, you find an issue with the ISO you have built, rebuilding a new ISO is as simple as running the same three shell scripts that are shown, above; perhaps with a new set of built-in and/or additional extensions declared during the initial bundle build process.
+
+## Notes on the Dependencies in the Bundle File and Microkernel ISO Build Processes
+
+There are a few dependencies that must be met for this build process to run successfully. The bundle file build process (described above) relies on the 'unsquashfs' command to extract the 'lscpu' and 'sfdisk' commands from the 'util-linux.tcz' extension that it downloads from the standard Tiny Core Linux Extension Mirror. That same script also makes extensive use of the 'wget' command to download the dependencies that it needs and uses the 'gem' command to 'fetch' the gems that are needed from the 'Ruby Gems' gem repository. Finally, the dynamic downloading of the dependencies and extensions that need to be included in the overlay file that is being constructed require that an active network connection exists (with access to the internet) and that the local Razor-Microkernel project directory be writeable by the current user. If any of these dependencies are not met, the bundle file build process will fail.
+
+The script that builds the Microkernel ISO also has a number of dependencies on system level commands that may or may not exist on all platforms (and that may or may not be accessible for all users on any given platform). It uses the 'chroot' and 'ldconfig' commands to set up the contents of the 'tmp' subdirectory that it uses when building the 'core.gz' file that will be placed into the Microkernel ISO. If these commands are not accessible (or are not usable by the current user), then the resulting ISO may or may not be usable as a boot image by Razor. This script also uses the 'cpio' command to construct the 'core.gz' file and uses the 'advdef' command to further compress that file before placing it into the Microkernel ISO. We have seen issues on some platforms with the flags for these commands not being consistent (or with these commands not being available at all). The build process has been successfully tested and used under recent releases of Ubuntu (the 64-bit server release, but that's probably not important), but failed for some users who were trying to use the same scripts under OS X. The Ubuntu Server instance we have used most extensively uses the GNU cpio command and advancecomp v1.15 (for the 'advdef' command). This build process hasn't much testing on other platforms to date, so your mileage may vary in terms when it comes to using this build process (depending on the platform that you use). 
 
 ## Summary
 
@@ -442,7 +483,7 @@ Followed by the post-build directory structure:
     │   ├── dependencies
     │   │   ├── mcollective-setup-files.tar.gz
     │   │   ├── mk-open-vm-tools.tar.gz
-    │   │   ├── razor-microkernel-files.tar.gz
+    │   │   ├── razor-microkernel-overlay.tar.gz
     │   │   └── ssh-setup-files.tar.gz
     │   └── rebuild_iso.sh
     ├── etc
