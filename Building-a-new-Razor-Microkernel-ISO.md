@@ -140,7 +140,7 @@ and then invoke the script that actually builds the ISO
 
     # ./rebuild_iso.sh 0.9.0.1
 
-Note; the single argument to this second script will create an Razor Microkernel ISO with a version number of 0.9.0.1.  You can replace this argument with any version number you would like to use (although we tend to use 4 digit version numbers like the one shown above in our own work).
+Note; the single argument to this second script will create an Razor Microkernel ISO with a version number of 0.9.0.1.  You can replace this argument with any version number you would like to use (although we tend to use 4 digit version numbers like the one shown above in current releases of the Razor Microkernel).
 
 Once the second shell script command finishes, you should have a new Razor Microkernel ISO build in the current working directory; an ISO that is suitable for use with Razor and that contains all of the dependencies and extensions included in the bundle build process (above). If, for some reason, you find an issue with the ISO you have built, rebuilding a new ISO is as simple as running the same three shell scripts that are shown, above; perhaps with a new set of built-in and/or additional extensions declared during the initial bundle build process.
 
