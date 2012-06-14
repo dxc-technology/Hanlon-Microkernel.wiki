@@ -59,6 +59,6 @@ Note the use of the 'install-strip' option to the make command (above). This wil
     cd open_vm_tools
     tar zcvf ../open_vm_tools.tar.gz ./
 
-And copy it that gzipped tarfile (and our extension) over to an external machine (so that it won't be lost when we power off this virtual machine)
+And copy that gzipped tarfile (and the extension that we just built) over to an external machine (so that it won't be lost when we power off this virtual machine)
 
     scp ../open_vm_tools.tar.gz ../open_vm_tools.tcz root@192.168.3.32:./
