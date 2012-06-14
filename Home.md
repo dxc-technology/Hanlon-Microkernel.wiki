@@ -81,6 +81,7 @@ For more detailed information about the Razor Microkernel (what it is, how it wo
 
 * [An Overview of the Razor Microkernel](/lynxbat/Razor-Microkernel/wiki/An-Overview-of-the-Razor-Microkernel) - Provides users with an overview of the Razor Microkernel, the Razor Microkernel boot process, and how the Razor Server uses the Razor Microkernel to perform dynamic discovery and registration of nodes in the network.
 * [Building a Microkernel ISO](/lynxbat/Razor-Microkernel/wiki/Building-a-Microkernel-ISO) - Describes the process of building a new instance of the Razor Microkernel ISO (using the tools provided by the Razor-Microkernel project).
+* [Building your own TCL Extension](/lynxbat/Razor-Microkernel/wiki/Building-your-own-TCL-Extension) - Shows an example of how to build your own extension for the Razor Microkernel (using the Open Virtual Machine Tools package as the specific example of a package being built into a TCE)
 
 For more detailed information about Tiny Core Linux (the basis for our Razor Microkernel), users are referred to the following pages:
 
