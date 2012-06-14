@@ -23,18 +23,22 @@ Next, we'll need to install some tools that the open-vm-tools package depends on
     tce-load -iw procps.tcz
     tce-load -iw libdnet.tcz
 
-We're almost ready to start building our executable, but first we need to set some FLAGS for the complilation process
+We're almost ready to start building our executable, but first we need to get a copy of the package we're going to be building (in this example the "Open Virtual Machine Tools" package):
+
+    wget http://sourceforge.net/projects/open-vm-tools/files/open-vm-tools/stable-8.8.x/open-vm-tools-8.8.2-590212.tar.gz
+
+And we need to set some FLAGS for the complilation process (the flags shown here are those that had to be set to successfully build the Open Virtual Machine Tools package, the flags you have to set for other packages may have different values than those shown here)
 
     export CFLAGS="-march=i486 -mtune=i686 -Os -pipe -Wno-error=unused-but-set-variable"
     export CXXFLAGS="-march=i486 -mtune=i686 -Os -pipe -Wno-error=unused-but-set-variable"
     export LDFLAGS="-Wl,-O1"
 
-Next, unpack the gzipped tarfile we downloaded (above) and change directories into the "build directory"
+Next, unpack the gzipped tarfile we downloaded (above) and change directories into the "build directory" that is created when the gzipped tarfile is unpacked
 
     tar zxvf open-vm-tools-8.8.2-590212.tar.gz
     cd open-vm-tools-8.8.2-590212
 
-Next, follow the 'normal process' for configuring the package (note the use of the RPCGEN setting in the configure command for the Open Virtual Machine Tools package, without this the build will fail because the "rpcgen" and "cpp" commands won't be found)
+And follow the 'normal process' for configuring the package (note the use of the RPCGEN setting in the configure command for the Open Virtual Machine Tools package, without this the build will fail because the "rpcgen" and "cpp" commands won't be found)
 
     ./configure --without-pam --prefix=/usr/local --without-x --without-icu \
        RPCGEN="$(readlink -f $(which rpcgen)) -Y "$(dirname $(which cpp))
@@ -43,18 +47,18 @@ And build the it
 
     make
 
-Now, we can make the installable package
+Now that we have the package successfully built, we can use the contents of this directory to build an extension (using mksquashfs)
 
     touch /tmp/mark
     make DESTDIR=/tmp/open_vm_tools install-strip
     cd /tmp
     mksquashfs open_vm_tools open_vm_tools.tcz
 
-While we're here, we'll a gzipped tarfile containing the contents of that same directory directory (in case something should go wrong)
+Note the use of the 'install-strip' option to the make command (above). This will strip out debugging information from the installed package. If the package you are building does not support this option (Open Virtual Machine Tools does) then you can just use 'install' in this command instead. While we're here, we'll a gzipped tarfile containing the contents of that same directory directory (in case something should go wrong)
 
     cd open_vm_tools
     tar zcvf ../open_vm_tools.tar.gz ./
 
-And copy it over to our "ISO build" VM
+And copy it that gzipped tarfile (and our extension) over to an external machine (so that it won't be lost when we power off this virtual machine)
 
-    scp ../open_vm_tools.tar.gz root@192.168.3.32:./
+    scp ../open_vm_tools.tar.gz ../open_vm_tools.tcz root@192.168.3.32:./
