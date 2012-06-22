@@ -121,16 +121,16 @@ After the 'bundle initialization' process is complete, the directory structure w
 
 With this directory structure in place, building the actual bundle is a very simple process (consisting of one command in the 'build-bundle-file.sh' script). When this process is complete, a single bundle file will be added to the 'build-files' subdirectory of the Razor-Microkernel project (named 'razor-microkernel-bundle-dev.tar.gz' for a development bundle and 'razor-microkernel-bundle-prod.tar.gz' for a production bundle). That bundle file will contain all of the scripts and files that are needed to build a new Microkernel ISO from the current Razor-Microkernel project (and the latest versions of its dependencies).  This is what that current contents of a development bundle look like:
 
-    -rw-rw-r-- root/root 8290304 2012-06-04 22:24 Core-current.iso
-    -rwxrwxr-x root/root    1385 2012-05-02 13:55 add_version_to_mk_fs.rb
-    -rwxr-xr-x root/root    1263 2012-06-08 13:37 build_initial_directories.sh
-    -rwxrwxr-x root/root    2501 2012-05-02 13:25 build_iso_yaml.rb
-    drwxrwxr-x root/root       0 2012-06-08 14:21 dependencies/
-    -rw-rw-r-- root/root 30176275 2012-06-08 14:21 dependencies/razor-microkernel-overlay.tar.gz
-    -rw-rw-r-- root/root   813074 2012-06-08 14:19 dependencies/mk-open-vm-tools.tar.gz
-    -rw-r--r-- root/root     5723 2012-06-07 19:45 dependencies/ssh-setup-files.tar.gz
-    -rw-r--r-- root/root      374 2012-06-06 15:30 dependencies/mcollective-setup-files.tar.gz
-    -rwxr-xr-x root/root     1414 2012-05-02 13:46 rebuild_iso.sh
+    -rw-rw-r-- tjmcs/tjmcs 8290304 2012-06-04 22:24 Core-current.iso
+    -rwxrwxr-x tjmcs/tjmcs    1385 2012-05-02 13:55 add_version_to_mk_fs.rb
+    -rwxrwxr-x tjmcs/tjmcs    1263 2012-06-19 16:50 build_initial_directories.sh
+    -rwxrwxr-x tjmcs/tjmcs    2501 2012-05-02 13:25 build_iso_yaml.rb
+    drwxrwxr-x tjmcs/tjmcs       0 2012-06-21 16:27 dependencies/
+    -rw-rw-r-- tjmcs/tjmcs 30176283 2012-06-21 16:27 dependencies/razor-microkernel-overlay.tar.gz
+    -rw-rw-r-- tjmcs/tjmcs   813074 2012-06-08 14:19 dependencies/mk-open-vm-tools.tar.gz
+    -rw-r--r-- tjmcs/tjmcs     5723 2012-06-07 19:45 dependencies/ssh-setup-files.tar.gz
+    -rw-r--r-- tjmcs/tjmcs      374 2012-06-06 15:30 dependencies/mcollective-setup-files.tar.gz
+    -rwxr-xr-x tjmcs/tjmcs     1414 2012-05-02 13:46 rebuild_iso.sh
 
 To use this bundle file, simply copy it over to another directory on this (or another) machine and unpack it
 
