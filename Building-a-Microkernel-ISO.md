@@ -413,7 +413,8 @@ First, the shell script listing:
     if [ $BUILD_DEBUG_ISO = 'yes' ]; then
       AUTO_LOGIN_STR='-nl /sbin/autologin'
       OLD_INITTAB_TTY1_PAT='^\(tty1.*\)\(38400 tty1\)$'
-      sed -i "s/$OLD_INITTAB_TTY1_PAT/\1$(echo $AUTO_LOGIN_STR | sed -e 's/\\/\\\\/g' -e 's/\//\\\//g' -e 's/&/\\\&/g') \2/" tmp-build-dir/etc/inittab
+      sed -i "s/$OLD_INITTAB_TTY1_PAT/\1$(echo $AUTO_LOGIN_STR | sed -e 's/\\/\\\\/g' -e 's/\//\\\//g' -e 's/&/\\\&/g') \2/" \
+         tmp-build-dir/etc/inittab
     fi
     
     # get a copy of the current Tiny Core Linux "Core" ISO
@@ -490,7 +491,8 @@ First, the shell script listing:
         # escapes any '\', '/', and '&' characters in the $NEW_PWD_ENTRY string so that
         # they will be passed as literals during replacement instead of being used as
         # part of the surrounding sed command)
-        sed -i "s/^\(tc:\)[^\:]*\(.*\)/\1$(echo $NEW_PWD_ENTRY | sed -e 's/\\/\\\\/g' -e 's/\//\\\//g' -e 's/&/\\\&/g')\2/" tmp-build-dir/etc/shadow
+        sed -i "s/^\(tc:\)[^\:]*\(.*\)/\1$(echo $NEW_PWD_ENTRY | sed -e 's/\\/\\\\/g' -e 's/\//\\\//g' -e 's/&/\\\&/g')\2/" \
+          tmp-build-dir/etc/shadow
       fi
     else
       cp -p etc/shadow-nologin tmp-build-dir/etc/shadow
