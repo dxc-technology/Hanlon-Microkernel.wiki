@@ -488,7 +488,7 @@ if [ $BUILD_PROD_ISO = 'no' ]; then
     # use sed to replace the default password with the new one generated (above)
     # (but remember, need to escape the replacement string for use with sed first,
     # which is what the "$(echo ... | sed -e ...)" part of this command does; it
-    # escapes any '\', '/', and '&' characters in the $NEW_PWD_ENTRY string so that
+    # escapes any '\\', '/', and '&' characters in the $NEW_PWD_ENTRY string so that
     # they will be passed as literals during replacement instead of being used as
     # part of the surrounding sed command)
     sed -i "s/^\(tc:\)[^\:]*\(.*\)/\1$(echo $NEW_PWD_ENTRY | sed -e 's/\\\\/\\\\\\\\/g' -e 's/\\//\\\\\\//g' -e 's/&/\\\\\\&/g')\2/" tmp-build-dir/etc/shadow
