@@ -4,11 +4,11 @@ This manual process was fairly tedious and somewhat error prone. Not only that, 
 
 ## Building the Razor Microkernel ISO 'Bundle'
 
-The script that is used for this process (the 'build-dependency-files.sh' script) can be found in the top-level directory of the Razor-Microkernel project itself. The usage for this script is readily available by adding a '-h' (or '--help') flag to the command line when invoking the script:
+The script that is used for this process (the 'build-bundle-file.sh' script) can be found in the top-level directory of the Razor-Microkernel project itself. The usage for this script is readily available by adding a '-h' (or '--help') flag to the command line when invoking the script:
 
-    test@server:~/Razor-Microkernel$ ./build-dependency-files.sh -h
+    test@server:~/Razor-Microkernel$ ./build-bundle-file.sh -h
     
-    Usage: ./build-dependency-files.sh OPTIONS
+    Usage: ./build-bundle-file.sh OPTIONS
     
     This script builds a gzipped tarfile containing all of the files necessary to
     build an instance of the Razor Microkernel ISO.
@@ -19,20 +19,24 @@ The script that is used for this process (the 'build-dependency-files.sh' script
        -b, --builtin-list FILE    file containing extensions to install as builtin
        -m, --mirror-list FILE     file containing extensions to add to TCE mirror
        -p, --build-prod-image     build a production ISO (no openssh, no passwd)
+       -d, --build-debug-image    build a debug ISO (enable automatic console login)
+       -t, --tc-passwd            specify a password for the tc user
     
     Note; currently, the default is to build a development ISO (which includes the
     openssh.tcz extension along with the openssh/openssl configuration file changes
     and the passwd changes needed to access the Microkernel image from the command
-    line or via the console)
+    line or via the console).  Also note that only one of the '-p' and '-d' flags
+    may be specified and the '-t' option may not be used when building a production
+    ISO (using the '-p' flag).
     
     test@server:~/Razor-Microkernel$
 
 When invoking this script, the '-b' and '-m' flags (or their more verbose equivalents) MUST be provided (if they are not, then an error will be thrown and the command usage will be printed), and the files that are included as arguments to these two flags must be readable. These files should contain a list of builtin extensions and local TCE mirror extensions (respectively) that should be downloaded and included in the overlay file we are creating. The builtin extensions are those that should be installed as part of the boot process for the Microkernel (making them available when tasks like network initialization take place, for example), while the TCE mirror extensions are simply placed into a local TCE mirror in the Microkernel's filesystem (where they can be used as part of the Microkernel Controller initialization process, post-boot). Examples for these two files are included in the 'additional-build-files' subdirectory in the Razor Microkernel project (the files are called 'builtin-extensions.lst' and 'mirror-extensions.lst', respectively). The other arguments to the script are optional, and default values are used if they are not specified (by default, the previous downloads are not re-used and the system builds a development Microkernel, not a production one). A simple example of the usage for this shell script that uses the default lists of extensions provided as a part of the Razor-Microkernel project is as follows:
 
-    ./build-dependency-files.sh -r -b additional-build-files/builtin-extensions.lst \
-            -m additional-build-files/mirror-extensions.lst -p 2>&1 | tee t.t
+    ./build-bundle-file.sh -r -b additional-build-files/builtin-extensions.lst \
+            -m additional-build-files/mirror-extensions.lst -d -t test1234 2>&1 | tee t.t
 
-The 'build-dependency-files.sh' script must be run from the top-level directory of the Razor-Microkernel project. When it is invoked, this script will first create a directory structure that looks something like the following:
+The 'build-bundle-file.sh' script must be run from the top-level directory of the Razor-Microkernel project. When it is invoked, this script will first create a directory structure that looks something like the following:
 
     tmp-build-dir/
     └── build_dir
@@ -43,7 +47,7 @@ Here, 'tmp-build-dir' is the working directory created by the script and the 'tm
 
 It should be noted that the sub-directories of the 'tmp-build-dir' directory (with the exception of the 'build_dir' subdirectory) will eventually be mapped into the root-level directories in the overlay file that we are building here (eg. the 'tmp-build-dir/usr/local/bin' directory in the local filesystem will correspond to the 'usr/local/bin' directory in our overlay). We should also note that the final directory structure that results from this build process will be left in place at the completion of the bundle build process (so that the downloads that the directory structure contains can be re-used, if necessary, to build another bundle (with additional extensions?).
 
-After creating the initial 'build_dir' subdirectory (and the 'build_dir/dependencies' subdirectory), the 'build-dependency-files.sh' script copies over the scripts that will be needed to build the Razor Microkernel ISO directly from the 'iso-build-files' subdirectory of the Razor-Microkernel project. These scripts are placed directly into the 'tmp-build-dir/build_dir' subdirectory. If we are building a production ISO, the copy of the 'rebuild_iso.sh' script that is made via this process will also be modified (on the fly using 'sed') so that it outputs an ISO file with the string 'prod' in its name (rather than the string 'dev') when it is invoked. The next step in the process is to copy over the modified DHCP client scripts from the Razor-Microkernel project to the corresponding locations in the 'tmp-build-dir'. After that, the script copies over the Razor Microkernel Controller script (and its dependencies) into the appropriate locations in the 'tmp-build-dir/usr/local/bin' and 'tmp-build-dir/usr/local/lib/razor_microcontroller' subdirectories. Finally, the script copies over the list of gems from the 'opt/gems/gem.list' file of the Razor-Microkernel project into the 'tmp-build-dir/opt/gems' subdirectory. With that step, the process of copying files from the Razor Microkernel project into the directories that we will be creating our overlay from is complete and we are ready to start downloading some dependencies.
+After creating the initial 'build_dir' subdirectory (and the 'build_dir/dependencies' subdirectory), the 'build-bundle-file.sh' script copies over the scripts that will be needed to build the Razor Microkernel ISO directly from the 'iso-build-files' subdirectory of the Razor-Microkernel project. These scripts are placed directly into the 'tmp-build-dir/build_dir' subdirectory. If we are building a production ISO, the copy of the 'rebuild_iso.sh' script that is made via this process will also be modified (on the fly using 'sed') so that it outputs an ISO file with the string 'prod' in its name (rather than the string 'dev') when it is invoked. The next step in the process is to copy over the modified DHCP client scripts from the Razor-Microkernel project to the corresponding locations in the 'tmp-build-dir'. After that, the script copies over the Razor Microkernel Controller script (and its dependencies) into the appropriate locations in the 'tmp-build-dir/usr/local/bin' and 'tmp-build-dir/usr/local/lib/razor_microcontroller' subdirectories. Finally, the script copies over the list of gems from the 'opt/gems/gem.list' file of the Razor-Microkernel project into the 'tmp-build-dir/opt/gems' subdirectory. With that step, the process of copying files from the Razor Microkernel project into the directories that we will be creating our overlay from is complete and we are ready to start downloading some dependencies.
 
 ### Downloading Additional Dependencies
 
@@ -115,7 +119,7 @@ After the 'bundle initialization' process is complete, the directory structure w
     │           └── dhcp_mk_config.script
     └── util-linux.tcz
 
-With this directory structure in place, building the actual bundle is a very simple process (consisting of one command in the 'build-dependency-files.sh' script). When this process is complete, a single bundle file will be added to the 'build-files' subdirectory of the Razor-Microkernel project (named 'razor-microkernel-bundle-dev.tar.gz' for a development bundle and 'razor-microkernel-bundle-prod.tar.gz' for a production bundle). That bundle file will contain all of the scripts and files that are needed to build a new Microkernel ISO from the current Razor-Microkernel project (and the latest versions of its dependencies).  This is what that current contents of a development bundle look like:
+With this directory structure in place, building the actual bundle is a very simple process (consisting of one command in the 'build-bundle-file.sh' script). When this process is complete, a single bundle file will be added to the 'build-files' subdirectory of the Razor-Microkernel project (named 'razor-microkernel-bundle-dev.tar.gz' for a development bundle and 'razor-microkernel-bundle-prod.tar.gz' for a production bundle). That bundle file will contain all of the scripts and files that are needed to build a new Microkernel ISO from the current Razor-Microkernel project (and the latest versions of its dependencies).  This is what that current contents of a development bundle look like:
 
     -rw-rw-r-- root/root 8290304 2012-06-04 22:24 Core-current.iso
     -rwxrwxr-x root/root    1385 2012-05-02 13:55 add_version_to_mk_fs.rb
@@ -154,9 +158,9 @@ The script that builds the Microkernel ISO also has a number of dependencies on 
 
 By following the procedure outlined, above, we were able to create 'bundle file' containing an 'overlay file' that can be used to add a number of extensions to the default TCL Core distribution. We were then able to use that 'bundle file' (the 'overlay file', additional dependencies, and scripts that it contains) to build a new Microkernel ISO from the standard TCL Core distribution ISO.
 
-## The 'build-dependency-files.sh' script
+## The 'build-bundle-file.sh' script
 
-Below we provide a listing of the current version of the 'build-dependency-files.sh' script and a nearly complete 'post-bundle-build' directory structure for reference (we say nearly complete because we're only showing the 'tcz' files for the extensions, not the associated md5, list, info, and dep files, and we've cut out all of the files and subdirectories under the '/usr/local/tce.installed/mcollective-2.0.0' directory, but the rest of the structure is intact).
+Below we provide a listing of the current version of the 'build-bundle-file.sh' script and a nearly complete 'post-bundle-build' directory structure for reference (we say nearly complete because we're only showing the 'tcz' files for the extensions, not the associated md5, list, info, and dep files, and we've cut out all of the files and subdirectories under the '/usr/local/tce.installed/mcollective-2.0.0' directory, but the rest of the structure is intact).
 
 First, the shell script listing:
 
