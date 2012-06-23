@@ -16,11 +16,11 @@ The script that is used for this process (the 'build-bundle-file.sh' script) can
     OPTIONS:
        -h, --help                 print usage for this command
        -r, --reuse-prev-dl        reuse the downloads rather than downloading again
-       -b, --builtin-list FILE    file containing extensions to install as builtin
-       -m, --mirror-list FILE     file containing extensions to add to TCE mirror
+       -b, --builtin-list=FILE    file containing extensions to install as builtin
+       -m, --mirror-list=FILE     file containing extensions to add to TCE mirror
        -p, --build-prod-image     build a production ISO (no openssh, no passwd)
        -d, --build-debug-image    build a debug ISO (enable automatic console login)
-       -t, --tc-passwd            specify a password for the tc user
+       -t, --tc-passwd=PASSWD     specify a password for the tc user
     
     Note; currently, the default is to build a development ISO (which includes the
     openssh.tcz extension along with the openssh/openssl configuration file changes
@@ -30,6 +30,8 @@ The script that is used for this process (the 'build-bundle-file.sh' script) can
     ISO (using the '-p' flag).
     
     test@server:~/Razor-Microkernel$
+
+> Add a a section here that describes the command-line parsing rules; equals or space allowed between a long-form option and its value, space allowed but not required when the short form is used, quotes allowed around values but not required. Note how options are handled when an '=' is used between a short option and its value (the value is probably incorrect, warning printed for password values and will result in a file-not-found sort of error for the list files) and how it tries to correctly handle the case were a long form argument is passed but only a single dash is used as a prefix (warnings printed, but the text after the equivalent short form option ends up as part of the argument to that option).
 
 When invoking this script, the '-b' and '-m' flags (or their more verbose equivalents) MUST be provided (if they are not, then an error will be thrown and the command usage will be printed), and the files that are included as arguments to these two flags must be readable. These files should contain a list of builtin extensions and local TCE mirror extensions (respectively) that should be downloaded and included in the overlay file we are creating. The builtin extensions are those that should be installed as part of the boot process for the Microkernel (making them available when tasks like network initialization take place, for example), while the TCE mirror extensions are simply placed into a local TCE mirror in the Microkernel's filesystem (where they can be used as part of the Microkernel Controller initialization process, post-boot). Examples for these two files are included in the 'additional-build-files' subdirectory in the Razor Microkernel project (the files are called 'builtin-extensions.lst' and 'mirror-extensions.lst', respectively). The other arguments to the script are optional, and default values are used if they are not specified (by default, the previous downloads are not re-used and the system builds a development Microkernel, not a production one). A simple example of the usage for this shell script that uses the default lists of extensions provided as a part of the Razor-Microkernel project is as follows:
 
