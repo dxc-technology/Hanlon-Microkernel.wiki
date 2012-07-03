@@ -64,7 +64,7 @@ During the Microkernel initialization process, there are several key services th
 When the system is fully initialized, the components that are running (and the connections between them) look something like this:
 
 <div align="center" style="float:left;margin:0 20px 20px 0">
-  <img src="/lynxbat/Razor-Microkernel/wiki/images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
+  <img src="/puppetlabs/Razor-Microkernel/wiki/images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
 </div>
  
 The Razor Microkernel itself includes the four components on the left-hand side of this diagram (the OpenSSH Daemon may also be running but, since it is optional, it is not shown here). There are several interactions that are shown on this diagram that are worth describing in a bit more detail (since those interactions will help new users understand the underlying structure of the Microkernel and how the services that are running in the Microkernel work together to accomplish the task at hand):
@@ -79,9 +79,9 @@ The Razor Microkernel itself includes the four components on the left-hand side 
 
 For more detailed information about the Razor Microkernel (what it is, how it works, how to build your own Microkernel ISOs, and how to build your own Microkernel Extension), users should check the pages on this project Wiki that discuss these topics in more detail:
 
-* [An Overview of the Razor Microkernel](/lynxbat/Razor-Microkernel/wiki/An-Overview-of-the-Razor-Microkernel) - Provides users with an overview of the Razor Microkernel, the Razor Microkernel boot process, and how the Razor Server uses the Razor Microkernel to perform dynamic discovery and registration of nodes in the network.
-* [Building a Microkernel ISO](/lynxbat/Razor-Microkernel/wiki/Building-a-Microkernel-ISO) - Describes the process of building a new instance of the Razor Microkernel ISO (using the tools provided by the Razor-Microkernel project).
-* [Building your own TCL Extension](/lynxbat/Razor-Microkernel/wiki/Building-your-own-TCL-Extension) - Provides an example of how to build your own extensions for the Razor Microkernel (using the Open Virtual Machine Tools package as the specific example of the package that is being used to build a corresponding TCL Extension)
+* [An Overview of the Razor Microkernel](/puppetlabs/Razor-Microkernel/wiki/An-Overview-of-the-Razor-Microkernel) - Provides users with an overview of the Razor Microkernel, the Razor Microkernel boot process, and how the Razor Server uses the Razor Microkernel to perform dynamic discovery and registration of nodes in the network.
+* [Building a Microkernel ISO](/puppetlabs/Razor-Microkernel/wiki/Building-a-Microkernel-ISO) - Describes the process of building a new instance of the Razor Microkernel ISO (using the tools provided by the Razor-Microkernel project).
+* [Building your own TCL Extension](/puppetlabs/Razor-Microkernel/wiki/Building-your-own-TCL-Extension) - Provides an example of how to build your own extensions for the Razor Microkernel (using the Open Virtual Machine Tools package as the specific example of the package that is being used to build a corresponding TCL Extension)
 
 For more detailed information about Tiny Core Linux (the basis for our Razor Microkernel), users are referred to the following pages:
 
