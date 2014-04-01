@@ -31,7 +31,7 @@ Once the Microkernel has been booted and these extensions have been installed, t
 When the system is fully initialized, the components that are running (and the connections between them) look something like this:
 
 <div align="center" style="float:left;margin:0 20px 20px 0">
-  <img src="/puppetlabs/Razor-Microkernel/wiki/images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
+  <img src="images/Razor-Microkernel-Components.png" alt="Microkernel Components (Post-Boot)" width="90%"/>
 </div>
  
 The Razor Microkernel itself includes the four components on the left-hand side of this diagram (as was mentioned previously, the OpenSSH server daemon may also be running but, since it is optional, it is not shown here).
