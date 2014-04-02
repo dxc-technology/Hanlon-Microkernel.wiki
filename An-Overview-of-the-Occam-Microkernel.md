@@ -54,7 +54,7 @@ As was mentioned previously, once the node has checked in the Occam Server may s
 The following sequence diagram can be used to visualize the sequence of actions outlined above (showing both the node checkin and node registration events):
 
 <div align="center" style="float:left;margin:0 20x 20px 0">
-  <img src="images/Razor-Node-Registration-Sequence-Diagram.png" alt="Registration Sequence Diagram" width="90%"/>
+  <img src="images/Node-Checkin-Registration.png" alt="Checkin and Registration Sequence Diagram" width="90%"/>
 </div>
 
 So, at a high-level we have described how the Occam Microkernel interacts with the Occam Server to checkin and register nodes with the server. How exactly is the data that is reported in the registration process gathered (and how is that data reported)?
