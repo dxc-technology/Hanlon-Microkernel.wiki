@@ -79,9 +79,9 @@ The Occam Microkernel itself includes the four components on the left-hand side 
 
 For more detailed information about the Occam Microkernel (what it is, how it works, how to build your own Microkernel ISOs, and how to build your own Microkernel Extension), users should check the pages on this project Wiki that discuss these topics in more detail:
 
-* [An Overview of the Occam Microkernel](/puppetlabs/Occam-Microkernel/wiki/An-Overview-of-the-Occam-Microkernel) - Provides users with an overview of the Occam Microkernel, the Occam Microkernel boot process, and how the Occam Server uses the Occam Microkernel to perform dynamic discovery and registration of nodes in the network.
-* [Building a Microkernel ISO](/puppetlabs/Occam-Microkernel/wiki/Building-a-Microkernel-ISO) - Describes the process of building a new instance of the Occam Microkernel ISO (using the tools provided by the Occam-Microkernel project).
-* [Building your own TCL Extension](/puppetlabs/Occam-Microkernel/wiki/Building-your-own-TCL-Extension) - Provides an example of how to build your own extensions for the Occam Microkernel (using the Open Virtual Machine Tools package as the specific example of the package that is being used to build a corresponding TCL Extension)
+* [An Overview of the Occam Microkernel](/csc/Occam-Microkernel/wiki/An-Overview-of-the-Occam-Microkernel) - Provides users with an overview of the Occam Microkernel, the Occam Microkernel boot process, and how the Occam Server uses the Occam Microkernel to perform dynamic discovery and registration of nodes in the network.
+* [Building a Microkernel ISO](/csc/Occam-Microkernel/wiki/Building-a-Microkernel-ISO) - Describes the process of building a new instance of the Occam Microkernel ISO (using the tools provided by the Occam-Microkernel project).
+* [Building your own TCL Extension](/csc/Occam-Microkernel/wiki/Building-your-own-TCL-Extension) - Provides an example of how to build your own extensions for the Occam Microkernel (using the Open Virtual Machine Tools package as the specific example of the package that is being used to build a corresponding TCL Extension)
 
 For more detailed information about Tiny Core Linux (the basis for our Occam Microkernel), users are referred to the following pages:
 
