@@ -15,7 +15,6 @@ The script that is used for this process (the 'build-bundle-file.sh' script) can
     
     OPTIONS:
        -h, --help                 print usage for this command
-       -r, --reuse-prev-dl        reuse the downloads rather than downloading again
        -b, --builtin-list=FILE    file containing extensions to install as builtin
        -m, --mirror-list=FILE     file containing extensions to add to TCE mirror
        -p, --build-prod-image     build a production ISO (no openssh, no passwd)
