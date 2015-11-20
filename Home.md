@@ -21,7 +21,7 @@ Once we applied all of these constraints, the [Alpine Linux](http://www.alpineli
 
 With the foundation for our Microkernel chosen, the next step was to select the components necessary for the code we use in the Microkernel Controller for node discovery (and which, when taken together, make up the Hanlon Microkernel). In the next section, we'll describe these additional components (and their interaction with the Hanlon Server) in a bit more detail.
 
-## Components that make up the Hanlon Microkernel
+## Packages added to the Hanlon Microkernel image
 
 As was mentioned previously, we have added a number of standard Apline Linux packages (and their dependencies) to the GliderLabs Alpine Linux Docker image in order to support the node discovery process:
 
